@@ -1,6 +1,6 @@
 ### Test declaration vs. Test running
 
-Unlike Mocha's way to test creation (when every *it* call is single testcase checking) Mocha Suit way assumes you to split process to two parts. Test declaration and test running.
+Unlike Mocha's way to test creation (when every *it* call is single testcase checking) Mocha Suit way assumes you to split process to two parts. Test declaration and test run.
 
 The first part is test declaration where you create your own test case by generation MochaSuit class object.
 ```js
@@ -21,13 +21,13 @@ var TestClass = MochaSuit("Operator 'plus'")
       this.suit.result.should.be.eql(this.suit.c); 
    });
 ```
-The second part is test running that accomplished by instantiating your created TestClass.
+The second part is test run that accomplished by instantiating your created TestClass.
 ```js
 new TestClass() // will succeed
 new TestClass({ a: 2, b: 3, c: 5 }) // will succeed
 new TestClass({ a: 3, b: 4, c: 10 }) // will fail
 ```
-Dividing testing creation process into two parts gives you opportunity to run conditional tests which becomes very useful sometimes. In the other hand in conjunction with `extend` method it gives you opportunity to divide different stages of test environment setup into independent blocks.
+Dividing testing creation process into two parts gives you opportunity to run conditional tests which becomes very useful sometimes. In the other hand in conjunction with `extend` method it helps you to split different stages of test environment setup process into independent blocks.
 
 For example:
 ```js
@@ -66,5 +66,9 @@ new OKSuit( { url: "http://yoursite.com/showcase.html" });
 new NotFoundSuit( { url: "http://yoursite.com/unknown_page_1" });
 new NotFoundSuit( { url: "http://yoursite.com/unknown_page_2" });
 ```
-Indeed you can wrap HttpClient as helper method and run it for every testcase with proper argument. But at least you would have to duplicate helper invocation for every test. And for even more complicated test environment it would lead your to muddy code. 
+Indeed you can wrap HttpClient as helper method and run it for every testcase with proper argument. But at least you would have to duplicate helper invocation for every test. And for even more complicated test environment it would lead to unclear code. 
 
+
+### Test context and bulk run
+
+You should notice `suit` property of `this` object inside of `before` and `it` methods. This is test context shared for all test chain within single test run. Visit () page for more details.
