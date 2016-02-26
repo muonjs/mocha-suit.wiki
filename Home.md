@@ -1,4 +1,4 @@
-Table of contents.
+### Table of contents.
 
 * [Test creation](./Test-creation)
 * [Using suit context](./Using-suit-context)
