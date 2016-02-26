@@ -73,7 +73,7 @@ Indeed you can wrap HttpClient as helper method and run it for every case with p
 
 You should notice `suit` property of `this` object inside of `before` and `it` methods. This is test context shared for entire test chain within single run (Suit instance). For more info about how this works visit [Using suit context](https://github.com/muonjs/mocha-suit/wiki/Using-suit-context) page. From previous examples you have understood that test context is the way to run the same test with different set of arguments.
 
-Obviously you would like to mark each test run to distinguish them from each other in total result. You can do that by passing string as first argument:
+Obviously you would like to mark each test run to distinguish them from each other in total result. You can do that by passing description string as first argument:
 ```js
 new OKSuit("Index page", { url: "http://yoursite.com/index.html" });
 new OKSuit("Basket page", { url: "http://yoursite.com/basket.html" });
