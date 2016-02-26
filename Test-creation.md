@@ -66,7 +66,7 @@ new OKSuit( { url: "http://yoursite.com/showcase.html" });
 new NotFoundSuit( { url: "http://yoursite.com/unknown_page_1" });
 new NotFoundSuit( { url: "http://yoursite.com/unknown_page_2" });
 ```
-Indeed you can wrap HttpClient as helper method and run it for every testcase with proper argument. But at least you would have to duplicate helper invocation for every test. And for even more complicated test environment it would lead to unclear code. 
+Indeed you can wrap HttpClient as helper method and run it for every case with proper argument. But at least you would have to duplicate helper invocation for every test. And for even more complicated test environment it would lead to unclear code. 
 
 
 ### Test context and bulk run
