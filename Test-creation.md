@@ -78,7 +78,7 @@ Obviously you would like to mark each test run to distinguish them from each oth
 new OKSuit("Index page", { url: "http://yoursite.com/index.html" });
 new OKSuit("Basket page", { url: "http://yoursite.com/basket.html" });
 ```
-It will wrap every test case to personal describe block. So when you run Mocha you will see:
+It will wrap every test case to its own describe block, so when you run Mocha you will see:
 ```bash
 $ mocha -R spec
 
